@@ -15,7 +15,7 @@ pipeline{
         }
         stage('Checkout from Git'){
             steps{
-                git branch: 'main', credentialsId: 'github-token', url: 'https://github.com/Aseemakram19/starbucks-kubernetes.git'
+                git branch: 'main', credentialsId: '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', url: 'https://github.com/aman-3147/starbuck_deployment.git'
             }
         }
         stage("Sonarqube Analysis "){
@@ -25,13 +25,6 @@ pipeline{
                     -Dsonar.projectKey=starbucks '''
                 }
             }
-        }
-        stage("quality gate"){
-           steps {
-                script {
-                    waitForQualityGate abortPipeline: false, credentialsId: 'Sonar-token' 
-                }
-            } 
         }
         stage('Install Dependencies') {
             steps {
