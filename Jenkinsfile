@@ -20,9 +20,13 @@ pipeline{
         }
         stage("Sonarqube Analysis "){
             steps{
-                withSonarQubeEnv('SonarQube') {
-                    sh ''' $SCANNER_HOME/bin/sonar-scanner -Dsonar.projectName=starbucks \
-                    -Dsonar.projectKey=starbucks '''
+               withSonarQubeEnv('SonarQube') {
+            sh '''
+            $SCANNER_HOME/bin/sonar-scanner \
+            -Dsonar.projectName=starbucks \
+            -Dsonar.projectKey=starbucks \
+            -Dsonar.sourceEncoding=UTF-8
+            '''
                 }
             }
         }
@@ -75,9 +79,9 @@ pipeline{
                     <p>Started by: ${buildUser}</p>
                     <p>Build URL: <a href="${env.BUILD_URL}">${env.BUILD_URL}</a></p>
                 """,
-                to: 'mohdaseemakram19@gmail.com',
-                from: 'mohdaseemakram19@gmail.com',
-                replyTo: 'mohdaseemakram19@gmail.com',
+                to: 'mauryaaman2008@gmail.com',
+                from: 'mauryaaman2008@gmail.com',
+                replyTo: 'mauryaaman2008@gmail.com',
                 mimeType: 'text/html',
                 attachmentsPattern: 'trivyfs.txt,trivyimage.txt'
             )
