@@ -41,8 +41,8 @@ pipeline{
                 script{
                    withDockerRegistry(credentialsId: 'docker', toolName: 'docker'){   
                        sh "docker build -t starbucks ."
-                       sh "docker tag starbucks aseemakram19/starbucks:latest "
-                       sh "docker push aseemakram19/starbucks:latest "
+                       sh "docker tag starbucks amanmaurya3147/starbucks:latest "
+                       sh "docker push amanmaurya3147/starbucks:latest "
                     }
                 }
             }
